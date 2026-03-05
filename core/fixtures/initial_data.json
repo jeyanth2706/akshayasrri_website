@@ -1,0 +1,187 @@
+[
+  {
+    "model": "core.sitestats",
+    "pk": 1,
+    "fields": {
+      "years_experience": 13,
+      "installations_done": 5000,
+      "cities_served": 1,
+      "google_rating": "5.0",
+      "response_time_hours": 2
+    }
+  },
+  {
+    "model": "core.testimonial",
+    "pk": 1,
+    "fields": {
+      "customer_name": "Rajesh Kumar",
+      "customer_type": "homeowner",
+      "area": "Anna Nagar, Madurai",
+      "rating": 5,
+      "review_text": "Excellent service! The team installed 8 cameras in my house within one day. The picture quality is crystal clear and I can watch my home from Dubai. Truly professional and very honest pricing.",
+      "is_google_review": true,
+      "is_active": true,
+      "created_at": "2024-01-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "core.testimonial",
+    "pk": 2,
+    "fields": {
+      "customer_name": "Suresh Textile Works",
+      "customer_type": "business",
+      "area": "Mattuthavani, Madurai",
+      "rating": 5,
+      "review_text": "Installed biometric attendance system for our factory. 100 employees, zero proxy attendance now. Saved us thousands every month. Best investment we made. Akshayasrri team was very professional.",
+      "is_google_review": true,
+      "is_active": true,
+      "created_at": "2024-02-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "core.testimonial",
+    "pk": 3,
+    "fields": {
+      "customer_name": "Meena Jewellery",
+      "customer_type": "business",
+      "area": "West Marat Street, Madurai",
+      "rating": 5,
+      "review_text": "After a theft at our shop, we called Akshayasrri. They came the same day, assessed everything, and installed a complete 16-camera system. Professional, fair pricing, and excellent after-sales support.",
+      "is_google_review": false,
+      "is_active": true,
+      "created_at": "2024-03-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "core.testimonial",
+    "pk": 4,
+    "fields": {
+      "customer_name": "Priya Shankar",
+      "customer_type": "homeowner",
+      "area": "KK Nagar, Madurai",
+      "rating": 5,
+      "review_text": "My husband works abroad and I wanted to feel safe at home. Akshayasrri installed a complete system with video door phone and night vision cameras. Now I feel completely secure. Thank you!",
+      "is_google_review": true,
+      "is_active": true,
+      "created_at": "2024-03-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "core.testimonial",
+    "pk": 5,
+    "fields": {
+      "customer_name": "Sri Ram Supermarket",
+      "customer_type": "business",
+      "area": "Bypass Road, Madurai",
+      "rating": 5,
+      "review_text": "We had major shrinkage issues. After installing Hikvision CCTV from Akshayasrri, theft dropped by 60% in 3 months. The ROI has been incredible. Highly recommend for any retail business.",
+      "is_google_review": true,
+      "is_active": true,
+      "created_at": "2024-04-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "core.testimonial",
+    "pk": 6,
+    "fields": {
+      "customer_name": "Madurai Nursing Home",
+      "customer_type": "institution",
+      "area": "Narimedu, Madurai",
+      "rating": 5,
+      "review_text": "Excellent work installing CCTV in all floors of our hospital including ICU, corridors, and pharmacy. Fully complied with patient privacy norms. Very knowledgeable and trustworthy team.",
+      "is_google_review": false,
+      "is_active": true,
+      "created_at": "2024-04-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "core.product",
+    "pk": 1,
+    "fields": {
+      "name": "Hikvision 2MP Full HD CCTV Camera",
+      "category": "cctv",
+      "brand": "Hikvision",
+      "description": "Full HD 1080p security camera with excellent night vision and weatherproof housing. Perfect for homes and small businesses.",
+      "features": "Full HD 1080p Recording\n30m Infrared Night Vision\nIP66 Weatherproof Housing\nWide Angle 2.8mm Lens\nPlug & Play Setup",
+      "price_range": "₹2,500 – ₹4,500",
+      "is_featured": true,
+      "is_active": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "core.product",
+    "pk": 2,
+    "fields": {
+      "name": "CP Plus 4MP Star-Light Camera",
+      "category": "cctv",
+      "brand": "CP Plus",
+      "description": "Super high-resolution 4MP camera with starlight technology for crystal-clear colour video even in very low light conditions.",
+      "features": "4MP Ultra HD Resolution\nStarlight Low-Light Technology\n40m IR Range\nMotion Detection\nMobile App Monitoring",
+      "price_range": "₹3,500 – ₹6,500",
+      "is_featured": true,
+      "is_active": true,
+      "order": 2
+    }
+  },
+  {
+    "model": "core.product",
+    "pk": 3,
+    "fields": {
+      "name": "Hikvision PTZ 36x Zoom Camera",
+      "category": "ptz",
+      "brand": "Hikvision",
+      "description": "Professional Pan-Tilt-Zoom camera with 36x optical zoom and auto-tracking. Covers entire premises with one camera.",
+      "features": "36x Optical Zoom\n360° Pan Coverage\nAuto Motion Tracking\nPreset Tour Positions\nRemote PTZ Control via App",
+      "price_range": "₹18,000 – ₹45,000",
+      "is_featured": true,
+      "is_active": true,
+      "order": 3
+    }
+  },
+  {
+    "model": "core.product",
+    "pk": 4,
+    "fields": {
+      "name": "Dahua Face Recognition Terminal",
+      "category": "biometric",
+      "brand": "Dahua",
+      "description": "Advanced face recognition and fingerprint attendance terminal. Supports 3000 face templates and works in dim lighting.",
+      "features": "Face + Fingerprint + Card\n3000 Face Capacity\nWorks in Low Light\nReal-Time App Sync\nPayroll Software Integration",
+      "price_range": "₹12,000 – ₹25,000",
+      "is_featured": true,
+      "is_active": true,
+      "order": 4
+    }
+  },
+  {
+    "model": "core.product",
+    "pk": 5,
+    "fields": {
+      "name": "Real-Time GPS Vehicle Tracker",
+      "category": "gps",
+      "brand": "CP Plus",
+      "description": "Real-time GPS tracker for vehicles, fleets, and delivery bikes. Includes mobile app with live tracking and alerts.",
+      "features": "Real-Time GPS Tracking\nRoute History Replay\nOverspeed & Geofence Alerts\nEngine On/Off Notification\nMonthly Usage Reports",
+      "price_range": "₹3,500 – ₹8,000",
+      "is_featured": true,
+      "is_active": true,
+      "order": 5
+    }
+  },
+  {
+    "model": "core.product",
+    "pk": 6,
+    "fields": {
+      "name": "Solar CCTV 4G Kit",
+      "category": "solar",
+      "brand": "Hikvision",
+      "description": "Complete solar-powered CCTV system with 4G connectivity. Works anywhere without electricity — farms, construction sites, remote properties.",
+      "features": "Solar Powered (No Electricity)\n4G SIM Card Connectivity\nBattery Backup (3 Days)\n1080p Recording\nIdeal for Remote Locations",
+      "price_range": "₹22,000 – ₹55,000",
+      "is_featured": true,
+      "is_active": true,
+      "order": 6
+    }
+  }
+]

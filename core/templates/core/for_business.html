@@ -1,0 +1,200 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<style>
+  .biz-hero { background: var(--gradient-hero); padding: 140px 0 80px; }
+  .biz-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .biz-hero h1 { color: var(--white); margin: 12px 0; }
+  .biz-hero p { color: var(--silver); font-size: 1.1rem; line-height: 1.7; margin-bottom: 28px; }
+  .pain-points { display: flex; flex-direction: column; gap: 16px; }
+  .pain-item { display: flex; align-items: flex-start; gap: 16px; padding: 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+  .pain-icon { font-size: 2rem; flex-shrink: 0; }
+  .pain-item h4 { color: var(--white); font-size: 1rem; margin-bottom: 4px; }
+  .pain-item p { color: var(--silver-dark); font-size: 0.85rem; margin: 0; }
+  .solutions { padding: 80px 0; }
+  .sol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .sol-card { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card); }
+  .sol-header { background: var(--blue-deep); padding: 28px; }
+  .sol-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .sol-header h3 { color: var(--white); font-size: 1.3rem; }
+  .sol-body { padding: 24px 28px; background: var(--white); }
+  .sol-body p { color: var(--text-light); font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px; }
+  .sol-features { list-style: none; }
+  .sol-features li { padding: 7px 0; border-bottom: 1px solid var(--off-white); font-size: 0.88rem; display: flex; gap: 8px; color: var(--text-mid); }
+  .sol-features li::before { content: '→'; color: var(--gold); font-weight: 700; }
+  .industries { padding: 80px 0; background: var(--off-white); }
+  .ind-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+  .ind-card { background: var(--white); border-radius: var(--radius); padding: 28px 20px; text-align: center; box-shadow: var(--shadow-card); transition: all 0.3s; }
+  .ind-card:hover { transform: translateY(-4px); border-bottom: 3px solid var(--gold); }
+  .ind-icon { font-size: 2.8rem; margin-bottom: 12px; }
+  .ind-card h4 { font-size: 1rem; margin-bottom: 6px; }
+  .ind-card p { font-size: 0.82rem; color: var(--text-light); }
+  .roi-section { padding: 80px 0; background: var(--blue-deep); }
+  .roi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+  .roi-card { text-align: center; padding: 32px 24px; border: 1px solid rgba(212,160,23,0.2); border-radius: var(--radius); }
+  .roi-num { font-family: 'Barlow Condensed', sans-serif; font-size: 3rem; font-weight: 900; color: var(--gold); }
+  .roi-card h4 { color: var(--white); margin: 8px 0; }
+  .roi-card p { color: var(--silver-dark); font-size: 0.88rem; }
+  @media (max-width:1024px) { .biz-hero-grid { grid-template-columns: 1fr; } .sol-grid { grid-template-columns: 1fr; } .ind-grid { grid-template-columns: repeat(2, 1fr); } .roi-grid { grid-template-columns: 1fr; } }
+</style>
+
+<section class="biz-hero">
+  <div class="container">
+    <div class="biz-hero-grid">
+      <div>
+        <div class="label-gold">For Madurai Business Owners</div>
+        <h1 class="display-lg">Your Business Loses Money<br/>Every Day Without<br/><span style="color:var(--gold)">Proper Security.</span></h1>
+        <p>Theft, employee time fraud, false liability claims, and unmonitored operations drain your profits silently. Akshayasrri's enterprise security systems give you complete control — from anywhere.</p>
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+          <a href="{% url 'security_audit' %}" class="btn btn-gold btn-lg">Book Free Business Audit</a>
+          <a href="tel:9597518124" class="btn btn-outline btn-lg">📞 Call for B2B Pricing</a>
+        </div>
+      </div>
+      <div class="pain-points">
+        <div class="pain-item">
+          <div class="pain-icon">💸</div>
+          <div>
+            <h4>Employee Theft & Shoplifting</h4>
+            <p>Internal theft accounts for 44% of retail losses in India. CCTV with intelligent analytics catches it instantly.</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">⏰</div>
+          <div>
+            <h4>Attendance & Time Fraud</h4>
+            <p>Buddy-punching and proxy attendance costs businesses thousands per month. Biometrics eliminates it completely.</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">🚗</div>
+          <div>
+            <h4>Fleet & Delivery Mismanagement</h4>
+            <p>Unauthorized detours, fuel theft, and inefficient routes? GPS tracking puts you in control of every vehicle.</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">⚖️</div>
+          <div>
+            <h4>Liability & Insurance Claims</h4>
+            <p>Video evidence protects you from false claims and can reduce your business insurance premium.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="solutions">
+  <div class="container">
+    <div class="section-header">
+      <div class="label-gold">Enterprise Solutions</div>
+      <h2 class="display-md">Complete Business Security Systems</h2>
+      <p>Tailored solutions for Madurai businesses of all sizes — retail, industrial, institutional.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card fade-up">
+        <div class="sol-header">
+          <div class="sol-icon">📷</div>
+          <h3>Multi-Branch CCTV Monitoring</h3>
+        </div>
+        <div class="sol-body">
+          <p>Monitor all your branches, floors, and entry points from a single dashboard on your phone or computer — wherever you are.</p>
+          <ul class="sol-features">
+            <li>Centralized multi-location monitoring</li>
+            <li>AI-powered people counting</li>
+            <li>License plate recognition</li>
+            <li>Facial recognition (optional)</li>
+            <li>Cloud backup with 60-day retention</li>
+          </ul>
+          <a href="{% url 'security_audit' %}" class="btn btn-blue btn-sm">Get Business Quote →</a>
+        </div>
+      </div>
+      <div class="sol-card fade-up">
+        <div class="sol-header">
+          <div class="sol-icon">🔐</div>
+          <h3>Biometric Attendance System</h3>
+        </div>
+        <div class="sol-body">
+          <p>Eliminate proxy attendance, time theft, and manual errors. Real-time reports, payroll integration, and instant alerts for late arrivals.</p>
+          <ul class="sol-features">
+            <li>Fingerprint & face recognition</li>
+            <li>Tally / Payroll software integration</li>
+            <li>Real-time attendance dashboard</li>
+            <li>Automatic overtime calculation</li>
+            <li>Suitable for 10 to 10,000 employees</li>
+          </ul>
+          <a href="{% url 'security_audit' %}" class="btn btn-blue btn-sm">Get Business Quote →</a>
+        </div>
+      </div>
+      <div class="sol-card fade-up">
+        <div class="sol-header">
+          <div class="sol-icon">🗺️</div>
+          <h3>GPS Fleet Tracking</h3>
+        </div>
+        <div class="sol-body">
+          <p>Track every vehicle in real time. Reduce fuel costs, prevent unauthorized use, and improve delivery efficiency with intelligent route optimization.</p>
+          <ul class="sol-features">
+            <li>Real-time vehicle location tracking</li>
+            <li>Engine on/off alerts</li>
+            <li>Route history & replay</li>
+            <li>Fuel consumption monitoring</li>
+            <li>Overspeed & geofence alerts</li>
+          </ul>
+          <a href="{% url 'security_audit' %}" class="btn btn-blue btn-sm">Get Fleet Quote →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="industries">
+  <div class="container">
+    <div class="section-header">
+      <div class="label-gold">Industries We Serve</div>
+      <h2 class="display-md">Trusted by Every Sector in Madurai</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="ind-grid">
+      <div class="ind-card fade-up"><div class="ind-icon">🏪</div><h4>Retail & Showrooms</h4><p>Anti-shoplifting, POS monitoring, crowd analytics</p></div>
+      <div class="ind-card fade-up"><div class="ind-icon">🏭</div><h4>Factories & Warehouses</h4><p>Perimeter security, safety compliance, shift monitoring</p></div>
+      <div class="ind-card fade-up"><div class="ind-icon">🏥</div><h4>Hospitals & Clinics</h4><p>Patient monitoring, pharmacy security, access control</p></div>
+      <div class="ind-card fade-up"><div class="ind-icon">🏫</div><h4>Schools & Colleges</h4><p>Campus safety, attendance, visitor management</p></div>
+      <div class="ind-card fade-up"><div class="ind-icon">🏨</div><h4>Hotels & Restaurants</h4><p>Guest security, staff monitoring, parking surveillance</p></div>
+      <div class="ind-card fade-up"><div class="ind-icon">🏦</div><h4>Banks & Jewellery</h4><p>High-security vaults, 24/7 recording, alarm integration</p></div>
+      <div class="ind-card fade-up"><div class="ind-icon">🚛</div><h4>Logistics & Transport</h4><p>Fleet tracking, loading dock monitoring, driver management</p></div>
+      <div class="ind-card fade-up"><div class="ind-icon">🏗️</div><h4>Construction Sites</h4><p>Solar CCTV, remote monitoring, equipment protection</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="roi-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="label-gold" style="color:var(--gold)">Return on Investment</div>
+      <h2 class="display-md" style="color:var(--white)">Security That Pays for Itself</h2>
+      <p style="color:var(--silver-dark)">Our business clients report significant savings within the first year of installation.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="roi-grid">
+      <div class="roi-card fade-up">
+        <div class="roi-num">↓40%</div>
+        <h4>Reduction in Theft & Shrinkage</h4>
+        <p>Retail clients report up to 40% reduction in inventory losses after CCTV installation.</p>
+      </div>
+      <div class="roi-card fade-up">
+        <div class="roi-num">₹5L+</div>
+        <h4>Saved Per Year on Payroll Fraud</h4>
+        <p>A 100-employee company can save ₹5 Lakhs+ annually by eliminating attendance fraud.</p>
+      </div>
+      <div class="roi-card fade-up">
+        <div class="roi-num">↓25%</div>
+        <h4>Fuel Cost Reduction with GPS</h4>
+        <p>GPS-tracked fleets reduce unauthorized detours and fuel theft by up to 25%.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:48px;">
+      <a href="{% url 'security_audit' %}" class="btn btn-gold btn-lg">Book Free Business Security Audit</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

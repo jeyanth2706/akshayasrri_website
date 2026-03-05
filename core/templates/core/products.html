@@ -1,0 +1,120 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<style>
+  .prod-hero { background: var(--gradient-hero); padding: 140px 0 60px; text-align:center; }
+  .prod-hero h1 { color: var(--white); margin: 12px 0; }
+  .cat-filter { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; }
+  .cat-btn { padding: 10px 22px; border-radius: 40px; font-weight: 600; font-size: 0.85rem; text-decoration: none; transition: all 0.2s; border: 2px solid rgba(255,255,255,0.2); color: var(--silver); }
+  .cat-btn:hover, .cat-btn.active { background: var(--gold); color: var(--blue-deep); border-color: var(--gold); }
+  .products-grid-section { padding: 80px 0; }
+  .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .prod-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card); transition: all 0.3s; border: 1px solid rgba(14,77,146,0.08); }
+  .prod-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .prod-img { height: 200px; background: linear-gradient(135deg, var(--blue-mid), var(--blue-brand)); display: flex; align-items: center; justify-content: center; font-size: 5rem; }
+  .prod-body { padding: 24px; }
+  .prod-body h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .prod-body p { color: var(--text-light); font-size: 0.88rem; line-height: 1.6; margin-bottom: 12px; }
+  .prod-features-list { list-style: none; margin-bottom: 16px; }
+  .prod-features-list li { font-size: 0.82rem; color: var(--text-mid); padding: 4px 0; display: flex; gap: 6px; }
+  .prod-features-list li::before { content: '✓'; color: var(--gold); }
+  .prod-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--off-white); }
+  .prod-price { color: var(--gold); font-weight: 700; font-size: 0.92rem; }
+  @media (max-width: 1024px) { .prod-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .prod-grid { grid-template-columns: 1fr; } }
+</style>
+
+<section class="prod-hero">
+  <div class="container">
+    <div class="label-gold">Authorized Dealer · Hikvision · CP Plus · Dahua</div>
+    <h1 class="display-lg">World-Class Security Products<br/>at <span style="color:var(--gold)">Madurai Prices</span></h1>
+    <p style="color:var(--silver); font-size:1rem; max-width:500px; margin:12px auto 0;">Professional installation included. 1-year warranty on all products. Free security consultation.</p>
+    <div class="cat-filter">
+      <a href="{% url 'products' %}" class="cat-btn {% if not selected_category %}active{% endif %}">All Products</a>
+      <a href="{% url 'products' %}?category=cctv" class="cat-btn {% if selected_category == 'cctv' %}active{% endif %}">📷 CCTV Cameras</a>
+      <a href="{% url 'products' %}?category=ptz" class="cat-btn {% if selected_category == 'ptz' %}active{% endif %}">🎥 PTZ Cameras</a>
+      <a href="{% url 'products' %}?category=biometric" class="cat-btn {% if selected_category == 'biometric' %}active{% endif %}">🔐 Biometrics</a>
+      <a href="{% url 'products' %}?category=gps" class="cat-btn {% if selected_category == 'gps' %}active{% endif %}">🗺️ GPS Tracking</a>
+      <a href="{% url 'products' %}?category=video_door" class="cat-btn {% if selected_category == 'video_door' %}active{% endif %}">🔔 Door Phones</a>
+      <a href="{% url 'products' %}?category=solar" class="cat-btn {% if selected_category == 'solar' %}active{% endif %}">☀️ Solar CCTV</a>
+      <a href="{% url 'products' %}?category=ups" class="cat-btn {% if selected_category == 'ups' %}active{% endif %}">🔋 UPS / Inverters</a>
+    </div>
+  </div>
+</section>
+
+<section class="products-grid-section">
+  <div class="container">
+    {% if products %}
+    <div class="prod-grid">
+      {% for p in products %}
+      <div class="prod-card fade-up">
+        <div class="prod-img">
+          {% if p.category == 'cctv' %}📷{% elif p.category == 'ptz' %}🎥{% elif p.category == 'biometric' %}🔐{% elif p.category == 'gps' %}🗺️{% elif p.category == 'video_door' %}🔔{% elif p.category == 'solar' %}☀️{% elif p.category == 'ups' %}🔋{% else %}📷{% endif %}
+        </div>
+        <div class="prod-body">
+          <div class="badge badge-blue" style="margin-bottom:8px;">{{ p.get_category_display }}</div>
+          {% if p.brand %}<div class="badge badge-gold" style="margin-bottom:8px; margin-left:4px;">{{ p.brand }}</div>{% endif %}
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.description|truncatechars:120 }}</p>
+          {% with p.get_features_list as feats %}
+          {% if feats %}
+          <ul class="prod-features-list">
+            {% for f in feats|slice:":3" %}<li>{{ f }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+          {% endwith %}
+          <div class="prod-footer">
+            {% if p.price_range %}<div class="prod-price">{{ p.price_range }}</div>{% else %}<div class="prod-price">Call for Price</div>{% endif %}
+            <a href="{% url 'security_audit' %}" class="btn btn-gold btn-sm">Get Quote</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <!-- Default showcase when DB empty -->
+    <div class="prod-grid">
+      {% for prod in "ABCDEFGHI" %}
+      <div class="prod-card fade-up">
+        <div class="prod-img">
+          {% if forloop.counter == 1 %}📷{% elif forloop.counter == 2 %}📷{% elif forloop.counter == 3 %}🎥{% elif forloop.counter == 4 %}🔐{% elif forloop.counter == 5 %}🔐{% elif forloop.counter == 6 %}🗺️{% elif forloop.counter == 7 %}🔔{% elif forloop.counter == 8 %}☀️{% else %}🔋{% endif %}
+        </div>
+        <div class="prod-body">
+          <div class="badge badge-blue" style="margin-bottom:8px;">
+            {% if forloop.counter <= 2 %}CCTV Cameras{% elif forloop.counter == 3 %}PTZ Cameras{% elif forloop.counter <= 5 %}Biometrics{% elif forloop.counter == 6 %}GPS Tracking{% elif forloop.counter == 7 %}Door Phones{% elif forloop.counter == 8 %}Solar CCTV{% else %}UPS / Inverters{% endif %}
+          </div>
+          <div class="badge badge-gold" style="margin-bottom:8px; margin-left:4px;">
+            {% if forloop.counter == 1 or forloop.counter == 3 or forloop.counter == 7 %}Hikvision{% elif forloop.counter == 2 or forloop.counter == 4 or forloop.counter == 8 %}CP Plus{% else %}Dahua{% endif %}
+          </div>
+          <h3>
+            {% if forloop.counter == 1 %}Hikvision 2MP Full HD CCTV{% elif forloop.counter == 2 %}CP Plus 4MP Turbo Camera{% elif forloop.counter == 3 %}Hikvision PTZ 36x Zoom{% elif forloop.counter == 4 %}CP Plus Face Recognition Terminal{% elif forloop.counter == 5 %}Dahua Fingerprint Attendance{% elif forloop.counter == 6 %}Real-Time GPS Vehicle Tracker{% elif forloop.counter == 7 %}Hikvision Smart Video Doorbell{% elif forloop.counter == 8 %}Solar CCTV 4G Kit (No Electricity){% else %}Numeric UPS 1KVA for CCTV{% endif %}
+          </h3>
+          <p>
+            {% if forloop.counter == 1 %}Full HD 1080p with 30m night vision. Weatherproof IP66. Ideal for home and small business.{% elif forloop.counter == 2 %}Super 4MP resolution with 40m IR. Wide dynamic range for day and night clarity.{% elif forloop.counter == 3 %}36x optical zoom, auto-tracking, 360° coverage. Ideal for large areas and parking lots.{% elif forloop.counter == 4 %}Face recognition + fingerprint + card. Supports 3000 faces. Works in dim lighting.{% elif forloop.counter == 5 %}Fingerprint attendance for 200 to 10,000 employees. USB export, report generation.{% elif forloop.counter == 6 %}Real-time tracking, geo-fence, speed alerts. Works on 2G/4G. Mobile app included.{% elif forloop.counter == 7 %}Two-way audio, motion alerts, remote unlock via smartphone. Night vision included.{% elif forloop.counter == 8 %}4G CCTV system with solar panel. Works anywhere — farm, construction site, remote property.{% else %}Pure sine wave UPS for CCTV/DVR. 1KVA/2KVA. 4-8 hour backup. Surge protected.{% endif %}
+          </p>
+          <ul class="prod-features-list">
+            {% if forloop.counter == 1 %}<li>1080p Full HD Recording</li><li>30m IR Night Vision</li><li>IP66 Weatherproof</li>
+            {% elif forloop.counter == 3 %}<li>36x Optical Zoom</li><li>Auto-Tracking</li><li>PTZ Control via App</li>
+            {% elif forloop.counter == 6 %}<li>Real-Time Location</li><li>Route History Replay</li><li>Overspeed Alerts</li>
+            {% else %}<li>Professional Grade Quality</li><li>Installation Included</li><li>1-Year Warranty</li>{% endif %}
+          </ul>
+          <div class="prod-footer">
+            <div class="prod-price">Call for Best Price</div>
+            <a href="{% url 'security_audit' %}" class="btn btn-gold btn-sm">Get Quote</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div style="text-align:center; margin-top:64px; padding:40px; background:var(--off-white); border-radius:var(--radius);">
+      <h3 class="display-sm" style="margin-bottom:12px;">Can't Find What You Need?</h3>
+      <p style="color:var(--text-light); margin-bottom:24px;">We stock thousands of products and can source any security equipment. Call us or book a free consultation.</p>
+      <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+        <a href="{% url 'security_audit' %}" class="btn btn-gold">Book Free Consultation →</a>
+        <a href="tel:9597518124" class="btn btn-blue">📞 Call 9597518124</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

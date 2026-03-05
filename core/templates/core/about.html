@@ -1,0 +1,149 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<style>
+  .about-hero { background: var(--gradient-hero); padding: 140px 0 80px; }
+  .about-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-hero h1 { color: var(--white); margin: 12px 0; }
+  .about-hero p { color: var(--silver); font-size: 1.1rem; line-height: 1.7; }
+  .timeline { padding: 80px 0; }
+  .tl-items { max-width: 720px; margin: 48px auto 0; }
+  .tl-item { display: flex; gap: 24px; margin-bottom: 36px; }
+  .tl-dot { width: 20px; height: 20px; background: var(--gold); border-radius: 50%; flex-shrink: 0; margin-top: 4px; position: relative; }
+  .tl-dot::after { content:''; position:absolute; left:50%; top:20px; width:2px; height:calc(100% + 16px); background:rgba(212,160,23,0.2); transform:translateX(-50%); }
+  .tl-item:last-child .tl-dot::after { display: none; }
+  .tl-year { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--blue-brand); min-width: 60px; }
+  .tl-content h4 { margin-bottom: 4px; }
+  .tl-content p { color: var(--text-light); font-size: 0.9rem; }
+  .values { padding: 80px 0; background: var(--off-white); }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+  .value-card { text-align: center; padding: 36px 24px; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+  .value-icon { font-size: 3rem; margin-bottom: 16px; }
+  .value-card h3 { margin-bottom: 10px; }
+  .value-card p { color: var(--text-light); font-size: 0.9rem; line-height: 1.7; }
+  @media (max-width:1024px) { .about-hero-grid{grid-template-columns:1fr;} .values-grid{grid-template-columns:1fr;} }
+</style>
+
+<section class="about-hero">
+  <div class="container">
+    <div class="about-hero-grid">
+      <div>
+        <div class="label-gold">Our Story</div>
+        <h1 class="display-lg">13 Years of Protecting<br/>Madurai's Most<br/><span style="color:var(--gold)">Trusted Families &amp; Businesses.</span></h1>
+        <p>Founded in 2011 on West Marat Street, Akshayasrri Enterprises was built on a simple belief: every person in Madurai deserves world-class security at honest prices. Today, with a second location in Anna Nagar and over 5,000 installations, that mission continues — stronger than ever.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(212,160,23,0.2); border-radius:16px; padding:28px; text-align:center;">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:3rem; font-weight:900; color:var(--gold);">2011</div>
+          <div style="color:var(--silver-dark); font-size:0.82rem; text-transform:uppercase; letter-spacing:1px;">Founded in Madurai</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(212,160,23,0.2); border-radius:16px; padding:28px; text-align:center;">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:3rem; font-weight:900; color:var(--gold);">5000+</div>
+          <div style="color:var(--silver-dark); font-size:0.82rem; text-transform:uppercase; letter-spacing:1px;">Installations</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(212,160,23,0.2); border-radius:16px; padding:28px; text-align:center;">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:3rem; font-weight:900; color:var(--gold);">5.0★</div>
+          <div style="color:var(--silver-dark); font-size:0.82rem; text-transform:uppercase; letter-spacing:1px;">Google Rating</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(212,160,23,0.2); border-radius:16px; padding:28px; text-align:center;">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:3rem; font-weight:900; color:var(--gold);">2</div>
+          <div style="color:var(--silver-dark); font-size:0.82rem; text-transform:uppercase; letter-spacing:1px;">Madurai Locations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline">
+  <div class="container">
+    <div class="section-header">
+      <div class="label-gold">Our Journey</div>
+      <h2 class="display-md">A Legacy Built Year by Year</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="tl-items">
+      <div class="tl-item fade-up">
+        <div><div class="tl-year">2011</div></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content"><h4>Founded on West Marat Street</h4><p>Akshayasrri Enterprises opens its doors with a focus on quality CCTV installation for Madurai homes.</p></div>
+      </div>
+      <div class="tl-item fade-up">
+        <div><div class="tl-year">2014</div></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content"><h4>Authorized Hikvision Dealership</h4><p>Became an official authorized dealer for Hikvision — the world's #1 CCTV brand.</p></div>
+      </div>
+      <div class="tl-item fade-up">
+        <div><div class="tl-year">2017</div></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content"><h4>Expanded to Business Security</h4><p>Launched enterprise services including biometric attendance, access control, and GPS tracking for Madurai businesses.</p></div>
+      </div>
+      <div class="tl-item fade-up">
+        <div><div class="tl-year">2020</div></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content"><h4>1000+ Installations Milestone</h4><p>Crossed 1,000 successful installations across homes, businesses, schools, and hospitals in Madurai.</p></div>
+      </div>
+      <div class="tl-item fade-up">
+        <div><div class="tl-year">2022</div></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content"><h4>Opened Anna Nagar Branch</h4><p>Expanded with a second showroom in Anna Nagar to better serve customers across all of Madurai.</p></div>
+      </div>
+      <div class="tl-item fade-up">
+        <div><div class="tl-year">2024</div></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content"><h4>5,000+ Installations · 5-Star Google Rating</h4><p>Today, Akshayasrri is Madurai's most trusted and highest-rated security company. The legacy continues.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="container">
+    <div class="section-header">
+      <div class="label-gold">What We Stand For</div>
+      <h2 class="display-md">Our Core Values</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="values-grid">
+      <div class="value-card fade-up">
+        <div class="value-icon">🏆</div>
+        <h3>Uncompromising Quality</h3>
+        <p>We only install premium, branded equipment. No cheap alternatives, no shortcuts. Your security system must work when it matters most.</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-icon">🤝</div>
+        <h3>Honest, Transparent Pricing</h3>
+        <p>No hidden charges, no upselling, no confusion. You get a clear quote, and we deliver exactly what we promise — at the price we quoted.</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-icon">📍</div>
+        <h3>Local Madurai Expertise</h3>
+        <p>We're not a franchise. We're born and built in Madurai. We understand our city, its streets, its risks — and design systems that work here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--blue-deep); padding:80px 0; text-align:center; border-top:3px solid var(--gold);">
+  <div class="container">
+    <div class="label-gold">Authorized Dealer</div>
+    <h2 class="display-md" style="color:var(--white); margin: 16px 0;">We Carry the World's Best Brands</h2>
+    <div style="display:flex; justify-content:center; gap:32px; flex-wrap:wrap; margin:40px 0;">
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(212,160,23,0.2); border-radius:12px; padding:24px 40px; text-align:center;">
+        <div style="font-size:2.5rem; margin-bottom:8px;">🔵</div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:1.6rem; font-weight:900; color:var(--white);">HIKVISION</div>
+        <div style="color:var(--silver-dark); font-size:0.78rem;">World's #1 Security Brand</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(212,160,23,0.2); border-radius:12px; padding:24px 40px; text-align:center;">
+        <div style="font-size:2.5rem; margin-bottom:8px;">🟡</div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:1.6rem; font-weight:900; color:var(--white);">CP PLUS</div>
+        <div style="color:var(--silver-dark); font-size:0.78rem;">India's Leading CCTV Brand</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(212,160,23,0.2); border-radius:12px; padding:24px 40px; text-align:center;">
+        <div style="font-size:2.5rem; margin-bottom:8px;">🔴</div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:1.6rem; font-weight:900; color:var(--white);">DAHUA</div>
+        <div style="color:var(--silver-dark); font-size:0.78rem;">Global Security Technology</div>
+      </div>
+    </div>
+    <a href="{% url 'security_audit' %}" class="btn btn-gold btn-lg">Book Free Security Audit</a>
+  </div>
+</section>
+{% endblock %}

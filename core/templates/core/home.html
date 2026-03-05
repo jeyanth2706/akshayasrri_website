@@ -1,0 +1,505 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+  /* ── HERO ── */
+  .hero {
+    background: var(--gradient-hero);
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 72px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 64px; align-items: center;
+    position: relative; z-index: 1;
+    padding: 80px 0;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,160,23,0.12);
+    border: 1px solid rgba(212,160,23,0.3);
+    border-radius: 40px;
+    padding: 8px 18px;
+    margin-bottom: 28px;
+  }
+  .hero-badge span { font-size: 0.82rem; color: var(--gold); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+  .hero h1 { color: var(--white); margin-bottom: 24px; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--silver);
+    margin-bottom: 40px;
+    line-height: 1.7;
+    max-width: 540px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-trust { display: flex; gap: 32px; margin-top: 48px; flex-wrap: wrap; }
+  .hero-trust-item { display: flex; align-items: center; gap: 8px; }
+  .hero-trust-item .icon { font-size: 1.3rem; }
+  .hero-trust-item span { font-size: 0.82rem; color: var(--silver-dark); font-weight: 500; }
+
+  /* Audit Card in Hero */
+  .hero-audit-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,160,23,0.3);
+    border-radius: 20px;
+    padding: 36px 32px;
+    backdrop-filter: blur(20px);
+  }
+  .hero-audit-card h3 {
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .hero-audit-card p { color: var(--silver-dark); font-size: 0.9rem; margin-bottom: 24px; }
+  .audit-mini-form .btn { width: 100%; justify-content: center; margin-top: 8px; }
+
+  /* ── WHY US ── */
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .why-card {
+    padding: 32px 28px;
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid rgba(14,77,146,0.08);
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s;
+  }
+  .why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--gold); }
+  .why-icon { font-size: 2.5rem; margin-bottom: 16px; }
+  .why-card h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--text-dark); }
+  .why-card p { color: var(--text-light); font-size: 0.92rem; line-height: 1.7; }
+
+  /* ── PRODUCTS HIGHLIGHT ── */
+  .product-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(14,77,146,0.08);
+    transition: all 0.3s;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .product-thumb {
+    height: 180px;
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-brand));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+  }
+  .product-info { padding: 20px; }
+  .product-info h4 { font-size: 1.1rem; margin-bottom: 6px; }
+  .product-info p { color: var(--text-light); font-size: 0.88rem; }
+  .product-price { color: var(--gold); font-weight: 700; font-size: 0.9rem; margin-top: 8px; }
+
+  /* ── SPLIT SECTION B2B/B2C ── */
+  .split-section { display: grid; grid-template-columns: 1fr 1fr; }
+  .split-pane { padding: 80px 60px; }
+  .split-homes { background: var(--off-white); }
+  .split-business { background: var(--blue-deep); }
+  .split-pane h2 { margin-bottom: 16px; }
+  .split-pane .label-gold { margin-bottom: 12px; }
+  .split-features { list-style: none; margin: 24px 0 32px; }
+  .split-features li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.95rem;
+  }
+  .split-business .split-features li { border-color: rgba(255,255,255,0.08); color: var(--silver); }
+  .check-icon { width: 24px; height: 24px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; flex-shrink: 0; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonial-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(14,77,146,0.08);
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    position: absolute; top: 16px; left: 24px;
+    font-size: 5rem;
+    color: rgba(14,77,146,0.08);
+    font-family: 'Barlow Condensed', sans-serif;
+    line-height: 1;
+  }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 12px; }
+  .testimonial-text { color: var(--text-mid); font-size: 0.95rem; line-height: 1.7; margin-bottom: 16px; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 44px; height: 44px;
+    background: var(--blue-brand);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    color: var(--white);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .author-name { font-weight: 700; font-size: 0.92rem; }
+  .author-loc { color: var(--text-light); font-size: 0.8rem; }
+
+  /* ── BRANDS STRIP ── */
+  .brands-strip { background: var(--off-white); padding: 40px 0; border-top: 1px solid rgba(14,77,146,0.08); border-bottom: 1px solid rgba(14,77,146,0.08); }
+  .brands-row { display: flex; justify-content: center; align-items: center; gap: 48px; flex-wrap: wrap; }
+  .brand-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--silver-dark);
+    letter-spacing: 2px;
+    transition: color 0.2s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-item:hover { color: var(--blue-brand); }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: var(--gradient-hero);
+    position: relative; overflow: hidden;
+    text-align: center; padding: 100px 0;
+  }
+  .cta-section::before {
+    content: '🛡️';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 20rem; opacity: 0.03;
+  }
+  .cta-section h2 { color: var(--white); margin-bottom: 16px; }
+  .cta-section p { color: var(--silver); font-size: 1.1rem; margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .cta-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-audit-card { display: none; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .split-section { grid-template-columns: 1fr; }
+    .split-pane { padding: 60px 40px; }
+  }
+  @media (max-width: 640px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .split-pane { padding: 48px 24px; }
+  }
+</style>
+
+<!-- ══ HERO SECTION ══ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <!-- Left Copy -->
+      <div>
+        <div class="hero-badge">
+          <span>⭐</span>
+          <span>Madurai's #1 Security Company · 5-Star Google Rated</span>
+        </div>
+        <h1 class="display-xl">
+          Protect What<br/>
+          Matters <em>Most.</em><br/>
+          Since 2011.
+        </h1>
+        <p class="hero-sub">
+          For 13 years, Madurai's most trusted families and businesses have relied on Akshayasrri Enterprises for world-class CCTV, biometrics, and security solutions. Authorized dealer for <strong style="color:var(--gold)">Hikvision · CP Plus · Dahua.</strong>
+        </p>
+        <div class="hero-actions">
+          <a href="{% url 'security_audit' %}" class="btn btn-gold btn-lg">
+            🛡️ Get Free Security Audit
+          </a>
+          <a href="tel:9597518124" class="btn btn-outline btn-lg">
+            📞 Call 9597518124
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item">
+            <span class="icon">🏆</span>
+            <span>13 Years of Experience</span>
+          </div>
+          <div class="hero-trust-item">
+            <span class="icon">⭐</span>
+            <span>5.0 Google Rating</span>
+          </div>
+          <div class="hero-trust-item">
+            <span class="icon">⚡</span>
+            <span>&lt;2 Hour Response</span>
+          </div>
+          <div class="hero-trust-item">
+            <span class="icon">📍</span>
+            <span>2 Locations in Madurai</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Mini Audit Form -->
+      <div class="hero-audit-card">
+        <div class="label-gold" style="margin-bottom:12px;">🎁 100% FREE</div>
+        <h3>Book Your Free<br/>Security Audit</h3>
+        <p>Our expert visits your property and gives you a detailed security plan — no cost, no obligation.</p>
+        <form method="post" action="{% url 'security_audit' %}" class="audit-mini-form">
+          {% csrf_token %}
+          <div class="form-group">
+            <input type="text" name="name" class="form-input" placeholder="Your Name" required
+              style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.12); color:var(--white);">
+          </div>
+          <div class="form-group">
+            <input type="tel" name="phone" class="form-input" placeholder="Mobile Number" required
+              style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.12); color:var(--white);">
+          </div>
+          <div class="form-group">
+            <input type="text" name="location_area" class="form-input" placeholder="Your Area in Madurai" required
+              style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.12); color:var(--white);">
+          </div>
+          <input type="hidden" name="property_type" value="home">
+          <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">
+            🛡️ Book Free Audit Now →
+          </button>
+        </form>
+        <p style="font-size:0.78rem; color:var(--silver-dark); text-align:center; margin-top:12px;">
+          ✓ No cost ✓ No obligation ✓ Expert advice
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BRANDS STRIP ══ -->
+<div class="brands-strip">
+  <div class="container">
+    <div class="brands-row">
+      <span style="font-size:0.8rem; color:var(--text-light); letter-spacing:2px; text-transform:uppercase;">Authorized Dealer For:</span>
+      <div class="brand-item">🔵 HIKVISION</div>
+      <div class="brand-item">🟡 CP PLUS</div>
+      <div class="brand-item">🔴 DAHUA</div>
+      <div class="brand-item">📡 SOLAR CCTV</div>
+      <div class="brand-item">🔐 BIOMETRICS</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WHY CHOOSE US ══ -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="label-gold">Why Madurai Trusts Us</div>
+      <h2 class="display-md">The Akshayasrri Advantage</h2>
+      <p>We don't just install cameras — we deliver peace of mind backed by 13 years of expertise and an unbeatable reputation.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon">🏆</div>
+        <h3>13 Years of Proven Trust</h3>
+        <p>Since 2011, we've protected over 5,000 homes and businesses across Madurai. Our longevity isn't luck — it's earned through quality, honesty, and service that outlasts competitors.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🔒</div>
+        <h3>Premium Brands Only</h3>
+        <p>As an authorized dealer for Hikvision, CP Plus, and Dahua — the world's top three security brands — we never compromise on quality. Warranties are real, support is genuine.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">⚡</div>
+        <h3>2-Hour Emergency Response</h3>
+        <p>Security can't wait. Our Madurai-based team responds within 2 hours for repairs, replacements, or urgent installations. When it matters most, we're there.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🛡️</div>
+        <h3>Free Security Consultation</h3>
+        <p>Unlike local shops that sell you what's in stock, we audit your property first. Our experts design a custom security plan that fits your needs and budget — for free.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">📍</div>
+        <h3>Local Expertise, Global Tech</h3>
+        <p>We know Madurai. From West Marat Street to Anna Nagar, we understand local crime patterns, infrastructure, and weather conditions — and design systems accordingly.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">⭐</div>
+        <h3>5-Star Google Rating</h3>
+        <p>Our 5-star rating isn't paid for — it's earned from real Madurai customers who trust us with their homes, businesses, schools, and hospitals. Read our reviews.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ B2B / B2C SPLIT ══ -->
+<div class="split-section">
+  <!-- Homeowners -->
+  <div class="split-pane split-homes fade-up">
+    <div class="label-gold">For Madurai Homeowners</div>
+    <h2 class="display-md" style="color:var(--blue-deep);">
+      Your Family<br/>Deserves to Feel<br/>Completely Safe.
+    </h2>
+    <p style="color:var(--text-light); margin-bottom: 0; font-size:1rem; line-height:1.7;">
+      Whether you're at work, asleep, or travelling — know your home is watched over 24/7. Live monitoring from your phone. Motion alerts. Night vision.
+    </p>
+    <ul class="split-features">
+      <li><div class="check-icon">✓</div> 24/7 Live View on Your Smartphone</li>
+      <li><div class="check-icon">✓</div> Night Vision up to 40 Metres</li>
+      <li><div class="check-icon">✓</div> Motion Detection & Instant Alerts</li>
+      <li><div class="check-icon">✓</div> Video Door Phone with Remote Unlock</li>
+      <li><div class="check-icon">✓</div> Solar-Powered CCTV for Any Location</li>
+      <li><div class="check-icon">✓</div> 1-Year Installation Warranty</li>
+    </ul>
+    <a href="{% url 'for_homes' %}" class="btn btn-blue">Protect My Home →</a>
+  </div>
+
+  <!-- Business Owners -->
+  <div class="split-pane split-business fade-up">
+    <div class="label-gold">For Madurai Business Owners</div>
+    <h2 class="display-md" style="color:var(--white);">
+      Stop Losses.<br/>Monitor Staff.<br/>Scale Confidently.
+    </h2>
+    <p style="color:var(--silver-dark); margin-bottom: 0; font-size:1rem; line-height:1.7;">
+      Theft, attendance fraud, and liability claims can destroy profit margins. Our enterprise security systems give you total visibility over your business at all times.
+    </p>
+    <ul class="split-features">
+      <li><div class="check-icon">✓</div> Multi-Branch Monitoring from One App</li>
+      <li><div class="check-icon">✓</div> Biometric Attendance — Stop Time Theft</li>
+      <li><div class="check-icon">✓</div> GPS Fleet Tracking for Delivery Vehicles</li>
+      <li><div class="check-icon">✓</div> Loss Prevention & Anti-Shoplifting Systems</li>
+      <li><div class="check-icon">✓</div> AMC Contracts with Priority Support</li>
+      <li><div class="check-icon">✓</div> Bulk Installation Discounts Available</li>
+    </ul>
+    <a href="{% url 'for_business' %}" class="btn btn-gold">Secure My Business →</a>
+  </div>
+</div>
+
+<!-- ══ FEATURED PRODUCTS ══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="label-gold">Our Product Range</div>
+      <h2 class="display-md">World-Class Security Technology</h2>
+      <p>Premium brands, competitive Madurai pricing, professional installation included.</p>
+      <div class="section-divider"></div>
+    </div>
+    {% if featured_products %}
+    <div class="grid-3">
+      {% for product in featured_products %}
+      <div class="product-card fade-up">
+        <div class="product-thumb">{{ product.category|default:"📷" }}</div>
+        <div class="product-info">
+          <div class="badge badge-blue" style="margin-bottom:8px;">{{ product.get_category_display }}</div>
+          <h4>{{ product.name }}</h4>
+          <p>{{ product.description|truncatechars:90 }}</p>
+          {% if product.price_range %}<div class="product-price">{{ product.price_range }}</div>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <!-- Default products when DB is empty -->
+    <div class="grid-3">
+      {% for item in "ABCDEF" %}
+      <div class="product-card fade-up" style="animation-delay: {{ forloop.counter0 }}00ms">
+        <div class="product-thumb">
+          {% if forloop.counter == 1 %}📷{% elif forloop.counter == 2 %}🎥{% elif forloop.counter == 3 %}🔐{% elif forloop.counter == 4 %}🗺️{% elif forloop.counter == 5 %}🔔{% else %}☀️{% endif %}
+        </div>
+        <div class="product-info">
+          <div class="badge badge-blue" style="margin-bottom:8px;">
+            {% if forloop.counter == 1 %}CCTV Cameras{% elif forloop.counter == 2 %}PTZ Cameras{% elif forloop.counter == 3 %}Biometrics{% elif forloop.counter == 4 %}GPS Tracking{% elif forloop.counter == 5 %}Video Door Phone{% else %}Solar CCTV{% endif %}
+          </div>
+          <h4>
+            {% if forloop.counter == 1 %}Hikvision HD CCTV{% elif forloop.counter == 2 %}CP Plus PTZ Camera{% elif forloop.counter == 3 %}Dahua Biometric System{% elif forloop.counter == 4 %}Vehicle GPS Tracker{% elif forloop.counter == 5 %}Smart Video Doorbell{% else %}Solar-Powered CCTV Kit{% endif %}
+          </h4>
+          <p>
+            {% if forloop.counter == 1 %}Full HD 1080p cameras with night vision and weatherproof housing.{% elif forloop.counter == 2 %}Pan-tilt-zoom cameras for wide area coverage with remote control.{% elif forloop.counter == 3 %}Fingerprint & face recognition attendance system.{% elif forloop.counter == 4 %}Real-time vehicle tracking for fleets and delivery vehicles.{% elif forloop.counter == 5 %}See and speak to visitors from your smartphone anywhere.{% else %}No electricity? No problem. Solar CCTV for remote locations.{% endif %}
+          </p>
+          <div class="product-price">Get Quote →</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div style="text-align:center; margin-top:48px;">
+      <a href="{% url 'products' %}" class="btn btn-blue btn-lg">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="label-gold">Customer Stories</div>
+      <h2 class="display-md">What Madurai Says About Us</h2>
+      <p>Real reviews from real customers across Madurai. No paid endorsements.</p>
+      <div class="section-divider"></div>
+    </div>
+    {% if testimonials %}
+    <div class="grid-3">
+      {% for t in testimonials %}
+      <div class="testimonial-card fade-up">
+        <div class="stars">{% for i in "12345" %}{% if forloop.counter <= t.rating %}⭐{% endif %}{% endfor %}</div>
+        <p class="testimonial-text">"{{ t.review_text }}"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">{{ t.customer_name|first }}</div>
+          <div>
+            <div class="author-name">{{ t.customer_name }}</div>
+            <div class="author-loc">{{ t.area }}{% if t.is_google_review %} · Google Review{% endif %}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <!-- Default testimonials -->
+    <div class="grid-3">
+      <div class="testimonial-card fade-up">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"Excellent service! The team installed 8 cameras in my house within one day. The picture quality is crystal clear and I can watch my home from Dubai. Truly professional."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div><div class="author-name">Rajesh Kumar</div><div class="author-loc">Anna Nagar, Madurai · Google Review</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"Installed biometric attendance system for our factory. 100 employees, zero proxy attendance now. Saved us thousands every month. Best investment we made in 2023."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div><div class="author-name">Suresh Textile Works</div><div class="author-loc">Mattuthavani, Madurai · Business Owner</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"After a theft at our shop, we called Akshayasrri. They came the same day, assessed everything, and installed a complete system. Professional, fair pricing, and great after-sales support."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div><div class="author-name">Meena Jewellery</div><div class="author-loc">West Marat Street, Madurai</div></div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ══ CTA SECTION ══ -->
+<section class="cta-section">
+  <div class="container" style="position:relative; z-index:1;">
+    <div class="label-gold fade-up">Limited Free Offer</div>
+    <h2 class="display-lg fade-up" style="color:var(--white); margin-bottom:16px;">
+      Don't Wait for an Incident<br/>to Get Serious About Security.
+    </h2>
+    <p class="fade-up">
+      Book your FREE on-site security audit today. Our expert visits your property, identifies vulnerabilities, and recommends the perfect system — completely free, no strings attached.
+    </p>
+    <div class="cta-actions fade-up">
+      <a href="{% url 'security_audit' %}" class="btn btn-gold btn-lg">
+        🛡️ Book Free Security Audit
+      </a>
+      <a href="tel:9597518124" class="btn btn-outline btn-lg">
+        📞 Call 9597518124
+      </a>
+    </div>
+    <p style="color:var(--silver-dark); font-size:0.85rem; margin-top:24px;">
+      📍 Serving West Marat Street, Anna Nagar, and all areas of Madurai
+    </p>
+  </div>
+</section>
+{% endblock %}

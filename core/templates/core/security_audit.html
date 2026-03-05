@@ -1,0 +1,250 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+  .audit-hero {
+    background: var(--gradient-hero);
+    padding: 140px 0 80px;
+    position: relative; overflow: hidden;
+  }
+  .audit-hero::before {
+    content: '🛡️';
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    font-size: 18rem; opacity: 0.05; pointer-events: none;
+  }
+  .audit-layout {
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    gap: 64px; align-items: start;
+  }
+  .audit-copy h1 { color: var(--white); margin: 16px 0; }
+  .audit-copy .hero-sub { color: var(--silver); font-size: 1.1rem; line-height: 1.7; margin-bottom: 32px; }
+  .audit-benefits { list-style: none; }
+  .audit-benefits li {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    color: var(--silver);
+    font-size: 0.98rem;
+  }
+  .ab-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(212,160,23,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+
+  .audit-form-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: sticky; top: 90px;
+  }
+  .audit-form-card h2 {
+    font-size: 1.8rem;
+    color: var(--blue-deep);
+    margin-bottom: 6px;
+  }
+  .audit-form-card .sub { color: var(--text-light); font-size: 0.9rem; margin-bottom: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .submit-btn { width: 100%; justify-content: center; margin-top: 8px; font-size: 1.05rem; padding: 16px; }
+  .form-note { text-align: center; font-size: 0.8rem; color: var(--text-light); margin-top: 12px; }
+
+  .how-it-works { padding: 80px 0; background: var(--off-white); }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 48px; }
+  .step {
+    text-align: center; padding: 32px 20px;
+    background: var(--white); border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    position: relative;
+  }
+  .step-num {
+    width: 56px; height: 56px;
+    background: var(--gradient-gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--blue-deep);
+    margin: 0 auto 16px;
+  }
+  .step h4 { font-size: 1.1rem; margin-bottom: 8px; }
+  .step p { color: var(--text-light); font-size: 0.88rem; line-height: 1.6; }
+
+  .trust-strip {
+    background: var(--blue-deep); padding: 32px 0;
+    border-top: 2px solid var(--gold);
+  }
+  .trust-items { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .trust-item { text-align: center; }
+  .trust-item .num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem; font-weight: 900; color: var(--gold);
+  }
+  .trust-item .lbl { font-size: 0.78rem; color: var(--silver-dark); letter-spacing: 1px; text-transform: uppercase; }
+
+  @media (max-width: 1024px) {
+    .audit-layout { grid-template-columns: 1fr; }
+    .audit-form-card { position: static; }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .form-row { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .trust-items { gap: 24px; }
+  }
+</style>
+
+<section class="audit-hero">
+  <div class="container">
+    <div class="audit-layout">
+      <!-- Left Copy -->
+      <div>
+        <div class="label-gold">🎁 Completely Free · No Obligation</div>
+        <h1 class="display-lg">
+          Get Your Free<br/>Professional<br/>Security Audit
+        </h1>
+        <p class="hero-sub">
+          Our certified security expert visits your property, analyses every vulnerability, and provides a detailed, personalised security plan — absolutely free. Serving all areas of Madurai.
+        </p>
+        <ul class="audit-benefits">
+          <li>
+            <div class="ab-icon">🏠</div>
+            <span><strong>On-Site Property Visit</strong> — We come to you, anywhere in Madurai</span>
+          </li>
+          <li>
+            <div class="ab-icon">🔍</div>
+            <span><strong>Vulnerability Assessment</strong> — Identify every weak point in your security</span>
+          </li>
+          <li>
+            <div class="ab-icon">📋</div>
+            <span><strong>Custom Security Plan</strong> — Tailored recommendation for your budget</span>
+          </li>
+          <li>
+            <div class="ab-icon">💰</div>
+            <span><strong>Transparent Pricing</strong> — Clear quote with no hidden costs</span>
+          </li>
+          <li>
+            <div class="ab-icon">⚡</div>
+            <span><strong>Same-Week Scheduling</strong> — We respond within 2 hours of your request</span>
+          </li>
+          <li>
+            <div class="ab-icon">🤝</div>
+            <span><strong>Zero Pressure</strong> — Audit is free whether you buy or not</span>
+          </li>
+        </ul>
+        <div style="margin-top:32px; padding:20px; background:rgba(212,160,23,0.1); border:1px solid rgba(212,160,23,0.3); border-radius:12px;">
+          <p style="color:var(--gold); font-weight:700; margin-bottom:4px;">📞 Prefer to call directly?</p>
+          <a href="tel:9597518124" style="color:var(--white); font-size:1.4rem; font-family:'Barlow Condensed',sans-serif; font-weight:900; text-decoration:none; letter-spacing:1px;">9597518124</a>
+          <p style="color:var(--silver-dark); font-size:0.82rem; margin-top:4px;">Mon–Sat 9am–8pm · Sun 10am–6pm · West Marat Street & Anna Nagar</p>
+        </div>
+      </div>
+
+      <!-- Right: Lead Capture Form -->
+      <div class="audit-form-card">
+        <div class="label-gold" style="margin-bottom:8px;">Step 1 of 1 · Takes 60 seconds</div>
+        <h2>Book Your Free Audit</h2>
+        <p class="sub">Fill in your details — our expert will call you within 2 hours to schedule.</p>
+
+        {% if messages %}
+          {% for msg in messages %}
+            <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="post" id="auditForm">
+          {% csrf_token %}
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            {{ form.name }}
+            {% if form.name.errors %}<ul class="errorlist">{% for e in form.name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Mobile Number *</label>
+              {{ form.phone }}
+              {% if form.phone.errors %}<ul class="errorlist">{% for e in form.phone.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email (Optional)</label>
+              {{ form.email }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Location / Area in Madurai *</label>
+            {{ form.location_area }}
+            {% if form.location_area.errors %}<ul class="errorlist">{% for e in form.location_area.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Property Type *</label>
+              {{ form.property_type }}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cameras Needed?</label>
+              {{ form.num_cameras_needed }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Additional Requirements</label>
+            {{ form.message }}
+          </div>
+          <button type="submit" class="btn btn-gold btn-lg submit-btn">
+            🛡️ Book My Free Audit Now →
+          </button>
+          <p class="form-note">
+            🔒 Your details are private and secure. We'll never spam you.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Strip -->
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-items">
+      <div class="trust-item"><div class="num">13+</div><div class="lbl">Years Experience</div></div>
+      <div class="trust-item"><div class="num">5000+</div><div class="lbl">Happy Customers</div></div>
+      <div class="trust-item"><div class="num">5.0★</div><div class="lbl">Google Rating</div></div>
+      <div class="trust-item"><div class="num">&lt;2hr</div><div class="lbl">Response Time</div></div>
+      <div class="trust-item"><div class="num">3</div><div class="lbl">Premium Brands</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- How It Works -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <div class="label-gold">Simple 4-Step Process</div>
+      <h2 class="display-md">How Your Free Audit Works</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="steps-grid">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <h4>Fill The Form</h4>
+        <p>Submit your name, phone, and location. Takes less than 60 seconds.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">2</div>
+        <h4>We Call You</h4>
+        <p>Our security expert calls within 2 hours to confirm and schedule your visit.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">3</div>
+        <h4>On-Site Audit</h4>
+        <p>We visit your property, assess your security needs, and identify gaps.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">4</div>
+        <h4>Custom Plan &amp; Quote</h4>
+        <p>You receive a detailed security plan and transparent quote. No pressure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<style>
+  .contact-hero { background: var(--gradient-hero); padding: 140px 0 80px; text-align:center; }
+  .contact-hero h1 { color: var(--white); margin: 12px 0; }
+  .contact-hero p { color: var(--silver); font-size:1.1rem; }
+  .contact-layout { padding: 80px 0; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; }
+  .info-cards { display: flex; flex-direction: column; gap: 20px; }
+  .info-card { background: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-card); display: flex; gap: 16px; border-left: 4px solid var(--gold); }
+  .info-icon { font-size: 2rem; flex-shrink: 0; }
+  .info-card h4 { font-size: 1rem; margin-bottom: 6px; color: var(--blue-deep); }
+  .info-card p, .info-card a { color: var(--text-light); font-size: 0.92rem; text-decoration: none; }
+  .info-card a { color: var(--blue-brand); font-weight: 600; }
+  .contact-form-card { background: var(--white); border-radius: 20px; padding: 40px; box-shadow: var(--shadow-card); }
+  .contact-form-card h2 { margin-bottom: 6px; }
+  .contact-form-card .sub { color: var(--text-light); font-size: 0.9rem; margin-bottom: 28px; }
+  .map-embed { margin-top: 48px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card); }
+  @media (max-width:1024px) { .contact-grid { grid-template-columns: 1fr; } }
+</style>
+
+<section class="contact-hero">
+  <div class="container">
+    <div class="label-gold">Get In Touch</div>
+    <h1 class="display-lg">We're Here to Help.<br/><span style="color:var(--gold)">Always.</span></h1>
+    <p>Two convenient locations in Madurai. Call, WhatsApp, or visit us — we respond fast.</p>
+  </div>
+</section>
+
+<section class="contact-layout">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="info-cards">
+          <div class="info-card fade-up">
+            <div class="info-icon">📞</div>
+            <div>
+              <h4>Call / WhatsApp</h4>
+              <a href="tel:9597518124" style="font-size:1.3rem; font-family:'Barlow Condensed',sans-serif; font-weight:900; color:var(--blue-brand);">9597518124</a>
+              <p>Available Mon–Sat 9am–8pm, Sun 10am–6pm</p>
+            </div>
+          </div>
+          <div class="info-card fade-up">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4>Branch 1 — West Marat Street</h4>
+              <p>West Marat Street, Madurai — 625001<br/>Mon–Sat: 9am–8pm · Sun: 10am–6pm</p>
+            </div>
+          </div>
+          <div class="info-card fade-up">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4>Branch 2 — Anna Nagar</h4>
+              <p>Anna Nagar, Madurai<br/>Mon–Sat: 9am–8pm · Sun: 10am–6pm</p>
+            </div>
+          </div>
+          <div class="info-card fade-up">
+            <div class="info-icon">⚡</div>
+            <div>
+              <h4>Emergency Service</h4>
+              <p>CCTV down? Alarm triggered? We offer priority support and same-day service for urgent issues.</p>
+              <a href="tel:9597518124">Call for Emergency Support →</a>
+            </div>
+          </div>
+          <div class="info-card fade-up">
+            <div class="info-icon">⭐</div>
+            <div>
+              <h4>Our Google Ratings</h4>
+              <p>5.0 ★★★★★ · Madurai's highest-rated security company. Read our reviews on Google Maps.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card fade-up">
+        <h2 class="display-sm">Send Us a Message</h2>
+        <p class="sub">We'll respond within 2 hours during business hours.</p>
+
+        {% if messages %}
+          {% for msg in messages %}<div class="alert alert-{{ msg.tags }}">{{ msg }}</div>{% endfor %}
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label class="form-label">Name *</label>
+              {{ form.name }}
+              {% if form.name.errors %}{% for e in form.name.errors %}<div style="color:var(--danger);font-size:0.8rem;">{{ e }}</div>{% endfor %}{% endif %}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone *</label>
+              {{ form.phone }}
+              {% if form.phone.errors %}{% for e in form.phone.errors %}<div style="color:var(--danger);font-size:0.8rem;">{{ e }}</div>{% endfor %}{% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email (Optional)</label>
+            {{ form.email }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Inquiry Type</label>
+            {{ form.inquiry_type }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message *</label>
+            {{ form.message }}
+            {% if form.message.errors %}{% for e in form.message.errors %}<div style="color:var(--danger);font-size:0.8rem;">{{ e }}</div>{% endfor %}{% endif %}
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:16px;">
+            Send Message →
+          </button>
+        </form>
+
+        <div style="margin-top:24px; padding:16px; background:var(--off-white); border-radius:8px; text-align:center;">
+          <p style="font-size:0.85rem; color:var(--text-light);">Prefer to chat? <a href="https://wa.me/919597518124" target="_blank" style="color:#25d366; font-weight:700;">WhatsApp Us on 9597518124</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
